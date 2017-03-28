@@ -1,0 +1,7 @@
+| Short Value | Action/Event Name    | Description                                                                                                                                                             |
+|-------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1           | MESSAGE_FILE         | Command used when a file is being transfered                                                                                                                            |
+| 2           | MESSAGE_SCOUT_CHANGE | Command sent from scouting client tablets to the scouting server when the scouter name changes either because of a client-initiated change or a server-initiated change |
+| 3           | MESSAGE_SCOUT_SET    | Command sent from the scouting server tablet to suggest a change in scouter name on a scouting client tablet                                                            |
+| 4           | MESSAGE_TEAM_CHANGE  | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
+| 5           | MESSAGE_TEAM_SET     | Command sent from the scouting server tablet to suggest a change in the target team on a scouting client tablet                                                         |
