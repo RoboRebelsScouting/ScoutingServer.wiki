@@ -11,10 +11,10 @@ The header includes one field: an action/event field. This field has a length of
 
 | Short Value | Action/Event Name    | Description                                                                                                                                                             |
 |-------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1           | [MESSAGE_FILE](#message_file)         | Command used when a file is being transferred                                                                                                                            |
-| 2           | MESSAGE_SCOUT_CHANGE | Command sent from scouting client tablets to the scouting server when the scouter name changes either because of a client-initiated change or a server-initiated change |
+| 1           | [MESSAGE_FILE](#message_file) | Command used when a file is being transferred                                                                                                                            |
+| 2           | [MESSAGE_SCOUT_CHANGE](#message_scout_change) | Command sent from scouting client tablets to the scouting server when the scouter name changes either because of a client-initiated change or a server-initiated change |
 | 3           | MESSAGE_SCOUT_SET    | Command sent from the scouting server tablet to suggest a change in scouter name on a scouting client tablet                                                            |
-| 4           | MESSAGE_TEAM_CHANGE  | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
+| 4           | [MESSAGE_TEAM_CHANGE](#message_team_change) | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
 | 5           | MESSAGE_TEAM_SET     | Command sent from the scouting server tablet to suggest a change in the target team on a scouting client tablet                                                         |
 
 ## Body
@@ -29,3 +29,12 @@ The body structure is variable and changes based on the type of data that is bei
 3. 4 bytes (32 bits) : File length in bytes
 > The server app currently has a file size limit of 16000 bytes; if the client exceeds this limit it will be disconnected and the server will free up all related resources
 4. _Variable length based on section 3_ : CSV File
+
+### MESSAGE_SCOUT_CHANGE
+
+1. 2 bytes (16 bits) : Scout name length in bytes
+2. _Variable length based on section 1_ : Scout name
+
+### MESSAGE_TEAM_CHANGE
+
+1. 4 bytes (32 bits) : FRC Team Number of the team being scouted
