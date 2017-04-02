@@ -11,7 +11,7 @@ The header includes one field: an action/event field. This field has a length of
 
 | Short Value | Action/Event Name    | Description                                                                                                                                                             |
 |-------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1           | MESSAGE_FILE         | Command used when a file is being transferred                                                                                                                            |
+| 1           | [MESSAGE_FILE](#message_file)         | Command used when a file is being transferred                                                                                                                            |
 | 2           | MESSAGE_SCOUT_CHANGE | Command sent from scouting client tablets to the scouting server when the scouter name changes either because of a client-initiated change or a server-initiated change |
 | 3           | MESSAGE_SCOUT_SET    | Command sent from the scouting server tablet to suggest a change in scouter name on a scouting client tablet                                                            |
 | 4           | MESSAGE_TEAM_CHANGE  | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
@@ -23,4 +23,9 @@ The body structure is variable and changes based on the type of data that is bei
 
 ### MESSAGE_FILE
 
-The first 20 bytes (160 bits) represent the SHA-1 checksum that was calculated on the client side tablet. The next 50 bytes (400 bits) represent the file name of the incoming file without the file extension. The server app automatically appends a ".csv" file extension to the file name read from this field. The next 4 bytes (32 bits) are an int that represents the amount of bytes in the incoming file. Based on this information, the server app automatically allocates a byte array with the length analogous to the int received in this field. This means that the next variable amount of bytes are the file itself. After the file is received, a new SHA-1 checksum is calculated and compared with the one originally received.
+1. 20 bytes (160 bits) : SHA-1 Checksum
+2. 50 bytes (400 bits) : File name without file extension
+> The server app will automatically append a ".csv" file extension to the file name sent here
+3. 4 bytes (32 bits) : File length in bytes
+> The server app currently has a file size limit of 16000 bytes; if the client exceeds this limit it will be disconnected and the server will free up all related resources
+4. _Variable length based on section 3_ : CSV File
