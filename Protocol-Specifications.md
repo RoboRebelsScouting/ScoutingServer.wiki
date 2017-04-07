@@ -40,7 +40,7 @@ The body structure is variable and changes based on the type of data that is bei
 
 1. 4 bytes (32 bits) : FRC Team Number of the team being scouted
 
-### MESSAGE_REQUEST_TEAM
+### MESSAGE_TEAM_REQUEST
 
 The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply with a robot number for a given alliance, position, and match number.
 1. 1 byte (8 bits) : Alliance of the client tablet (red = 0, blue = 1)
