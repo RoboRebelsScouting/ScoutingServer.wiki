@@ -16,6 +16,7 @@ The header includes one field: an action/event field. This field has a length of
 | 3           | MESSAGE_SCOUT_SET    | Command sent from the scouting server tablet to suggest a change in scouter name on a scouting client tablet                                                            |
 | 4           | [MESSAGE_TEAM_CHANGE](#message_team_change) | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
 | 5           | MESSAGE_TEAM_SET     | Command sent from the scouting server tablet to suggest a change in the target team on a scouting client tablet                                                         |
+| 6           | [MESSAGE_TEAM_REQUEST](#message_team_request)| Command sent from the scouting client tablets to retrieve the assigned robot number for a given alliance, position, and match number                                                        |
 
 ## Body
 
@@ -38,3 +39,10 @@ The body structure is variable and changes based on the type of data that is bei
 ### MESSAGE_TEAM_CHANGE
 
 1. 4 bytes (32 bits) : FRC Team Number of the team being scouted
+
+### MESSAGE_REQUEST_TEAM
+
+The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply with a robot number for a given alliance, position, and match number.
+1. 1 byte (8 bits) : Alliance of the client tablet (red = 0, blue = 1)
+2. 1 byte (8 bits) : Position of the client tablet (1, 2, or 3)
+3. 2 bytes (16 bits) : Match number to queue
