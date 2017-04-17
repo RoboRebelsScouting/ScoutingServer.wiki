@@ -11,7 +11,7 @@ The header includes one field: an action/event field. This field has a length of
 
 | Short Value | Action/Event Name    | Description                                                                                                                                                             |
 |-------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1           | [MESSAGE_FILE](#message_file) | Command used when a file is being transferred                                                                                                                            |
+| 1           | [MESSAGE_MATCH_FILE](#message_match_file) | Command sent from scouting client tablets to the scouting server when a .csv match file is ready to be sent                                                                                                                        |
 | 2           | [MESSAGE_SCOUT_CHANGE](#message_scout_change) | Command sent from scouting client tablets to the scouting server when the scouter name changes either because of a client-initiated change or a server-initiated change |
 | 3           | MESSAGE_SCOUT_SET    | Command sent from the scouting server tablet to suggest a change in scouter name on a scouting client tablet                                                            |
 | 4           | [MESSAGE_TEAM_CHANGE](#message_team_change) | Command sent from scouting client tablets to the scouting server when the target team changes either because of a client-initiated change or a server-initiated change  |
@@ -22,7 +22,7 @@ The header includes one field: an action/event field. This field has a length of
 
 The body structure is variable and changes based on the type of data that is being exchanged. In other words, the action/event determines the structure of the body. In order to read from the protocol, one must first read the header and the action/event field and then use the data from that field to execute different algorithms for each action/event. Below are descriptions of the structure of each action/event type.
 
-### MESSAGE_FILE
+### MESSAGE_MATCH_FILE
 
 1. 20 bytes (160 bits) : SHA-1 Checksum
 2. 50 bytes (400 bits) : File name without file extension
