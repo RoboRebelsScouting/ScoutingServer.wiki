@@ -15,7 +15,7 @@ The header includes one field: an action/event field. This field has a length of
 | 2           | [`MESSAGE_SCOUT_CHANGE`](#message_scout_change) | Client -> Server | Sent when a scouter name has changed |
 | 3           | `MESSAGE_SCOUT_SET` | Server -> Client | Sent to request a change in scouter name |
 | 4           | [`MESSAGE_TEAM_CHANGE`](#message_team_change) | Client -> Server | Sent when a target team has changed  |
-| 5           | `MESSAGE_TEAM_SET` | Server -> Client | Sent to request a change in target team |
+| 5           | [`MESSAGE_TEAM_SET`](#message_team_set) | Server -> Client | Sent to request a change in target team |
 | 6           | [`MESSAGE_TEAM_REQUEST`](#message_team_request) | Client -> Server | Requests the assigned robot number for a given alliance, position, and match number |
 
 ## Body
@@ -40,10 +40,16 @@ The body structure is variable and changes based on the type of data that is bei
 
 1. 4 bytes (32 bits) : FRC Team Number of the team being scouted
 
+### `MESSAGE_TEAM_SET`
+
+When a client receives this message from the server, it should display a dialog allowing the end user to either decline or accept the suggestion to change the target team name.
+> Note that this does not guarantee that the team name will be changed on the client side, it will only _suggest_ such a change to the end user
+1. 4 bytes (32 bits) : FRC Team Number of the team to request as a target team
+
 ### `MESSAGE_TEAM_REQUEST`
 
-The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply by sending a `MESSAGE_TEAM_SET` to the client tablet.
-> Note that this is only a _request_ and, as such, there is no guarantee that the server will reply (ex. in the event that the specified match does not exist or the server has no downloaded match schedule
+The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply by sending a [`MESSAGE_TEAM_SET`](#message_team_set) to the client tablet.
+> Note that this is only a _request_ and, as such, there is no guarantee that the server will reply (ex. in the event that the specified match does not exist or the server has no downloaded match schedule)
 1. 1 byte (8 bits) : Alliance of the client tablet (red = 0, blue = 1)
 2. 1 byte (8 bits) : Position of the client tablet (1, 2, or 3)
 3. 2 bytes (16 bits) : Match number to queue
