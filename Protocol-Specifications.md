@@ -42,7 +42,8 @@ The body structure is variable and changes based on the type of data that is bei
 
 ### `MESSAGE_TEAM_REQUEST`
 
-The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply with a robot number for a given alliance, position, and match number.
+The client should submit a request using this spec after every match to assign the scouter a robot. The server, assuming it has already downloaded a match schedule, will reply by sending a `MESSAGE_TEAM_SET` to the client tablet.
+> Note that this is only a _request_ and, as such, there is no guarantee that the server will reply (ex. in the event that the specified match does not exist or the server has no downloaded match schedule
 1. 1 byte (8 bits) : Alliance of the client tablet (red = 0, blue = 1)
 2. 1 byte (8 bits) : Position of the client tablet (1, 2, or 3)
 3. 2 bytes (16 bits) : Match number to queue
